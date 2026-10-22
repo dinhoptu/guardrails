@@ -1,0 +1,29 @@
+# Canonical release state for miniVERL.
+#
+# Every public "stable is X, development is Y" claim in this repository is
+# generated from this file and gated by `python scripts/release_state.py
+# --check`. Nothing else may hard-code a version: after v0.6.2 shipped, the
+# README still said stable was v0.6.1, the docs selector offered
+# "Stable 0.6.1 / Development 0.6.2.dev0", and the quality record combined
+# release 0.6.2 with a floor measured "at v0.6.1".
+#
+# To cut a release: set `phase: release`, set `stable` to the version being
+# published with `release_commit: pending`, set `development.version` to the same
+# version, then run `python scripts/release_state.py --write`. After the tag is
+# published, set `phase: development`, fill in the real `release_commit` and set
+# `development.version` to the next `.dev0`.
+#
+# The two phases exist because a release tree *is* the release: v0.6.2 had no
+# such distinction, which is how its tag shipped a docs selector still
+# advertising "Stable 0.6.1 / Development 0.6.2.dev0".
+schema_version: 1
+phase: development
+
+stable:
+  version: "0.16.0"
+  tag: "v0.16.0"
+  release_commit: "7a6ad7d9fa6e05787dca1b950ba6706c36384382"
+  released_at: "2026-09-12"
+
+development:
+  version: "0.16.1.dev0"
